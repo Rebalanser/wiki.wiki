@@ -8,9 +8,17 @@ Create Kafka style consumer groups in other technologies. My first use-case is c
 - Consume a group of resources such as file shares, FTPs, S3 buckets between the instances of a scaled out application.
 - Create an application cluster that consumes a single resource in a highly available manner. The cluster leader (Coordinator) consumes the single resource and the slaves (Followers) remain idle in backup in case the leader dies.
 
+### Balancing assignment of multiple resources over multiples nodes
+![](https://github.com/Rebalanser/wiki/blob/master/images/RebalanserMultipleNodesMultipleResources.png)
+
+### Consuming from a single resource with backup nodes in case of failure
+![](https://github.com/Rebalanser/wiki/blob/master/images/RebalanserBackupNodes.png)
+
 ## Concepts
 
-Rebalanser is a suite of code libraries. When a Rebalanser client starts, it acts as a node in a Resource Group. A resource group is a group of nodes that collaborate to consume a group of resources. An example would be like Kafka's consumer groups where a group of consumers consume the partitions of a given topic.
+Rebalanser will be a suite of code libraries for multiple languages. When a Rebalanser client starts, it acts as a node in a Resource Group. A resource group is a group of nodes that collaborate to consume a group of resources. An example would be like Kafka's consumer groups where a group of consumers consume the partitions of a given topic.
+
+Resource Group = Group of Nodes + Group of Resources
 
 When a node becomes active it notifies the other nodes. One node is the Coordinator and the rest are Followers. The Coordinator has the job to assign resources to nodes. It monitors the coming and going of nodes, as well as changes to the number of resources available to the resource group. When any change happens to the nodes or resources then the Coordinator triggers a rebalancing. 
 
