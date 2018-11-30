@@ -30,7 +30,12 @@ A rebalancing involves:
 Leader election determines who the Coordinator is. If the Coordinator dies, then a Follower takes its place. Leader election and meta-data storage is performed via a consensus service (ZooKeeper, Etcd, Consul) or an RDBMS with serializable transaction support (SQL Server, Oracle, PostgreSQL). All communication between nodes is also performed via this backing meta-data store.
 
 ## Languages and Backends
-Rebalanser is a suite of code libraries. It must be implemented in your language in order to use it. Also, different backends will be available. Currently there is a single proof of concept C# library (rebalanser-net), with a SQL Server backend library that uses SQL Server (rebalanser-net-mssql).
+Rebalanser is a suite of code libraries. It must be implemented in your language in order to use it. Also, different backends will be available. 
+
+Current status of backends:
+- C# lib for SQL Server - rebalanser-net-mssql.
+- C# lib for ZooKeeper (under development) - rebalanser-net-zookeeper
+- C# lib for Consul (under development)
 
 ## Contribution
 If anyone is interested in this project, then please contact me on jack.vanlightly@gmail.com
