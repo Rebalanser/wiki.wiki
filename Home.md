@@ -32,7 +32,9 @@ Leader election determines who the Coordinator is. If the Coordinator dies, then
 ## Languages and Backends
 Rebalanser is a suite of code libraries. It must be implemented in your language in order to use it. Also, different backends will be available. 
 
-Current status of backends:
+### .NET
+See [this blog post](https://jack-vanlightly.com/blog/2018/7/22/creating-consumer-groups-in-rabbitmq-with-rebalanser-part-1) for instructions on how to use Rebalanser in a C# project.
+
 - C# lib for SQL Server - rebalanser-net-mssql.
 - C# lib for ZooKeeper (under development) - rebalanser-net-zookeeper
 - C# lib for Consul (under development)
