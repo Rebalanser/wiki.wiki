@@ -22,10 +22,12 @@ Resource Group = Group of Nodes + Group of Resources
 
 When a node becomes active it notifies the other nodes. One node is the Coordinator and the rest are Followers. The Coordinator has the job to assign resources to nodes. It monitors the coming and going of nodes, as well as changes to the number of resources available to the resource group. When any change happens to the nodes or resources then the Coordinator triggers a rebalancing. 
 
-A rebalancing involves:
+The rebalancing algorithm depends on the backend. With an RDBMS we use the following:
 1. The Coordinator orders all Followers to stop activity.
 2. Once activity has stopped the Coordinator distributes the resource identifiers equally between the Followers and itself.
 3. The final step is that the Coordinator notifies each Follower of the resources it has been assigned and can start its activity (consuming, reading, writing etc).
+
+With ZooKeeper we can use a faster algorithm as is documented in the rebalanser-net-zookeeper [readme](https://github.com/Rebalanser/rebalanser-net-zookeeper)
 
 Leader election determines who the Coordinator is. If the Coordinator dies, then a Follower takes its place. Leader election and meta-data storage is performed via a consensus service (ZooKeeper, Etcd, Consul) or an RDBMS with serializable transaction support (SQL Server, Oracle, PostgreSQL). All communication between nodes is also performed via this backing meta-data store.
 
@@ -35,9 +37,13 @@ Rebalanser is a suite of code libraries. It must be implemented in your language
 ### .NET
 See [this blog post](https://jack-vanlightly.com/blog/2018/7/22/creating-consumer-groups-in-rabbitmq-with-rebalanser-part-1) for instructions on how to use Rebalanser in a C# project.
 
-- C# lib for SQL Server - rebalanser-net-mssql.
-- C# lib for ZooKeeper (under development) - rebalanser-net-zookeeper
+When you use Rebalanser in a .NET project you'll always use [Rebalanser.Core](https://github.com/Rebalanser/rebalanser-net). This contains the code you'll interact with in your application. You'll also pull in a backend library:
+- [C# library for SQL Server - rebalanser-net-mssql](https://github.com/Rebalanser/rebalanser-net-mssql)
+- [C# library for ZooKeeper (under development) - rebalanser-net-zookeeper](https://github.com/Rebalanser/rebalanser-net-zookeeper)
 - C# lib for Consul (under development)
+
+### Other languages
+I will be working on Java, Python and C++ clients soon.
 
 ## Contribution
 If anyone is interested in this project, then please contact me on jack.vanlightly@gmail.com
